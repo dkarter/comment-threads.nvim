@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb with the tools CI and CONTRIBUTING.md use: Rust with
+# rustfmt and clippy, Neovim (the version CI pins), and the mise tools.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+NVIM_VERSION=v0.11.6
+NVIM_SHA256=2fc90b962327f73a78afbfb8203fd19db8db9cdf4ee5e2bef84704339add89cc
+
+step() { printf '\n== %s (%(%T)T)\n' "$*" -1; }
+mkdir -p "$HOME/.local/bin" "$HOME/.local/opt"
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
+
+step "Rust toolchain"
+if ! command -v rustup >/dev/null; then
+  curl --proto '=https' --tlsv1.2 -fsSL --compressed https://sh.rustup.rs |
+    sh -s -- -y --profile minimal -c rustfmt,clippy
+fi
+rustup component add rustfmt clippy
+
+step "Neovim $NVIM_VERSION"
+nvim_dir="$HOME/.local/opt/nvim-$NVIM_VERSION"
+if [[ ! -x "$nvim_dir/bin/nvim" ]]; then
+  tmp=$(mktemp -d)
+  curl -fsSL --compressed --retry 3 -o "$tmp/nvim.tar.gz" \
+    "https://github.com/neovim/neovim/releases/download/$NVIM_VERSION/nvim-linux-x86_64.tar.gz"
+  printf '%s  %s\n' "$NVIM_SHA256" "$tmp/nvim.tar.gz" | sha256sum --check --quiet
+  tar -xzf "$tmp/nvim.tar.gz" -C "$tmp"
+  rm -rf "$nvim_dir"
+  mv "$tmp/nvim-linux-x86_64" "$nvim_dir"
+  rm -rf "$tmp"
+fi
+ln -sfn "$nvim_dir/bin/nvim" "$HOME/.local/bin/nvim"
+
+step "mise tools"
+if ! command -v mise >/dev/null; then
+  curl -fsSL --compressed https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh
+fi
+mise trust --quiet mise.toml
+mise install --locked
+mise exec -- hk install --mise
+
+step "Rust dependencies"
+cargo build --locked
+
+step "Done"

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb. mise installs every tool: the ones in mise.toml that
+# everyone uses, plus mise.orb.toml (the Neovim version CI tests against).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { printf '\n== %s (%(%T)T)\n' "$*" -1; }
+shims="$HOME/.local/share/mise/shims"
+export PATH="$shims:$HOME/.local/bin:$PATH"
+
+step "mise"
+if ! command -v mise >/dev/null; then
+  curl -fsSL --compressed https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh
+fi
+# Select the orb config environment for every mise run in this checkout.
+printf 'env = ["orb"]\n' > .miserc.local.toml
+# Put mise's shims on PATH for agent shells and services. bash login shells
+# read ~/.bash_profile instead of ~/.profile when it exists, as it does in orbs.
+for profile in .profile .bash_profile .bashrc; do
+  if ! grep -Fq "$shims" "$HOME/$profile" 2>/dev/null; then
+    printf '\nexport PATH="%s:$PATH"\n' "$shims" >> "$HOME/$profile"
+  fi
+done
+
+step "Tools"
+mise trust --quiet mise.toml
+mise trust --quiet mise.orb.toml
+mise install --locked
+mise reshim
+mise exec -- hk install --mise
+
+step "Rust dependencies"
+cargo build --locked
+
+step "Done"

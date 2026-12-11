@@ -94,10 +94,11 @@ pub fn inbox_path(root: &Path) -> Result<PathBuf> {
         .map(PathBuf::from)
         .or_else(|| std::env::home_dir().map(|home| home.join(".local/share")))
         .context("Set XDG_DATA_HOME or HOME to store comments")?;
-    let key = Sha256::digest(root.as_os_str().as_encoded_bytes());
-    Ok(data
-        .join("comment-threads")
-        .join(format!("{key:x}.sqlite3")))
+    let key: String = Sha256::digest(root.as_os_str().as_encoded_bytes())
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    Ok(data.join("comment-threads").join(format!("{key}.sqlite3")))
 }
 
 pub fn connect(path: &Path) -> Result<Connection> {

@@ -14,10 +14,13 @@ if ! command -v mise >/dev/null; then
 fi
 # Select the orb config environment for every mise run in this checkout.
 printf 'env = ["orb"]\n' > .miserc.local.toml
-# Put mise's shims on PATH for agent shells and services.
-if ! grep -Fq "$shims" "$HOME/.profile" 2>/dev/null; then
-  printf '\nexport PATH="%s:$PATH"\n' "$shims" >> "$HOME/.profile"
-fi
+# Put mise's shims on PATH for agent shells and services. bash login shells
+# read ~/.bash_profile instead of ~/.profile when it exists, as it does in orbs.
+for profile in .profile .bash_profile .bashrc; do
+  if ! grep -Fq "$shims" "$HOME/$profile" 2>/dev/null; then
+    printf '\nexport PATH="%s:$PATH"\n' "$shims" >> "$HOME/$profile"
+  fi
+done
 
 step "Tools"
 mise trust --quiet mise.toml

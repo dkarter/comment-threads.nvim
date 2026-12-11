@@ -4,4 +4,4 @@
 # (.agents/setup does this). Pins the Neovim version CI tests against
 # without replacing the editor you use day to day.
 [tools]
-"aqua:neovim/neovim" = "0.11.6"
+"aqua:neovim/neovim" = "0.13.0"

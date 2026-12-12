@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/dkarter/comment-threads.nvim/compare/v0.3.0...v0.3.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update rust crate rusqlite to 0.44 ([#7](https://github.com/dkarter/comment-threads.nvim/issues/7)) ([ca40ea1](https://github.com/dkarter/comment-threads.nvim/commit/ca40ea164fb90b9714b0bb9282fec0fbaacc910c))
+* **deps:** update rust crate sha2 to 0.11 ([#8](https://github.com/dkarter/comment-threads.nvim/issues/8)) ([3bad8f3](https://github.com/dkarter/comment-threads.nvim/commit/3bad8f3b988ae24a4cf0c11e11469f0d750c569c))
+
 ## [0.3.0](https://github.com/dkarter/comment-threads.nvim/compare/v0.2.0...v0.3.0) (2026-11-21)
 
 

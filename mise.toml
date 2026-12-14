@@ -5,7 +5,7 @@ rust = { version = "stable", components = "rustfmt,clippy", profile = "minimal" 
 betterleaks = "1.10.1"
 hk = "2.16.0"
 shellcheck = "0.12.0"
-jactionlint = { version = "v2.7.1", workflow = "release.yaml" }
+jactionlint = { version = "v2.7.2", workflow = "release.yaml" }
 "packslip:github.com/dkarter/tui-shot" = "latest"
 
 [tasks.lint-workflows]

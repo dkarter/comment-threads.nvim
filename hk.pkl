@@ -10,11 +10,11 @@ hooks {
           effect = "read"
         }
       }
-      ["jactionlint"] {
+      ["arbitre"] {
         glob = List(".github/workflows/*.yml", ".github/workflows/*.yaml", ".github/actions/**/action.yml", ".github/actions/**/action.yaml")
         batch = true
         check = new CommandSpec {
-          command = "jactionlint {{files}}"
+          command = "arbitre {{files}}"
           effect = "read"
         }
       }

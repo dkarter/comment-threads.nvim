@@ -5,9 +5,9 @@ rust = { version = "stable", components = "rustfmt,clippy", profile = "minimal" 
 betterleaks = "v2.0.3"
 hk = "2.17.0"
 shellcheck = "0.12.0"
-jactionlint = { version = "v3.0.0", workflow = "release.yaml" }
+"packslip:github.com/jdx/arbitre" = { version = "v3.0.0", workflow = "release-v3.yaml@refs/heads/main" }
 "packslip:github.com/dkarter/tui-shot" = "latest"
 
 [tasks.lint-workflows]
 description = "Validate GitHub Actions workflows"
-run = "jactionlint"
+run = "arbitre"

@@ -8,7 +8,7 @@ mise exec -- hk install --mise
 ```
 
 Before each commit, hk scans staged changes for secrets with Betterleaks and
-lints changed GitHub Actions files with jactionlint. Use
+lints changed GitHub Actions files with arbitre. Use
 `mise run lint-workflows` to check all workflows.
 
 Build the Rust CLI and run the smoke suite from the repository root:

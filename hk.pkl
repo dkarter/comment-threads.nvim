@@ -6,7 +6,7 @@ hooks {
       ["betterleaks"] {
         shell = "bash -o errexit -o pipefail -c"
         check = new CommandSpec {
-          command = "git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact --no-banner"
+          command = "git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact --no-banner --validate=false --analyze=false"
           effect = "read"
         }
       }
